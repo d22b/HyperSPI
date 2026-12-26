@@ -1,5 +1,7 @@
 # HyperSPI
 
+> [Firmware für diese Verdrahtung herunterladen](https://raw.githubusercontent.com/d22b/HyperSPI/master/firmware/v11.0.0/hyperspi_esp32_s2_mini_SK6812_RGBW_COLD_d22b_87_111.bin) · [SHA-256](firmware/v11.0.0/SHA256SUMS)
+
 > **d22b · Heimkino · V11.0.0** — [Anschlussplan, Kabelfarben und Update](VERKABELUNG.md)
 > S2 Mini, SK6812 RGBW Cold White, 198 LEDs. Nur die Datei mit `_d22b_87_111.bin` bei 0x10000 verwenden. Die Standarddatei von awawa-dev hat andere Pins.
 

@@ -57,3 +57,19 @@ Kein vollständiges Löschen. Keine Factory-Datei an diese Adresse schreiben. Er
 ## Test bei Änderungen
 
 Unter Linux im Projektverzeichnis `sh checks/run.sh` mit einem C++14-Compiler starten. Der Test prüft die SPI-Konfigurationszeile und führt die Segmentzuordnung aus `include/base.h` mit simulierten LED-Ausgängen für alle 198 Positionen aus. Die elektrische Verbindung muss separat am Gerät geprüft werden.
+
+## Geprüfte Anwendungsdatei für V11.0.0
+
+[Download](https://raw.githubusercontent.com/d22b/HyperSPI/master/firmware/v11.0.0/hyperspi_esp32_s2_mini_SK6812_RGBW_COLD_d22b_87_111.bin) · [Quellstand](https://github.com/d22b/HyperSPI/tree/de62d20ff6137c5a383eba7fc28f88d3775f9a9a) · [SHA-256](firmware/v11.0.0/SHA256SUMS)
+
+277568 Bytes, Anwendung ab 0x10000. Build mit espressif32 6.0.0 und lokal eingebundenen Git-Checkouts von NeoPixelBus cb98c52 und ESP32DMASPI 0.2.0 (9a77471). Segmenttest und ESP-Imageprüfung bestanden. Die Prüfung am Gerät steht aus.
+
+PowerShell im Downloadordner, wenn Python wie bisher über die Variable `$python` aufgerufen wird. Nur bei angezeigtem Bootloader COM8 verwenden.
+
+```powershell
+$f = 'hyperspi_esp32_s2_mini_SK6812_RGBW_COLD_d22b_87_111.bin'
+if ((Get-FileHash $f -Algorithm SHA256 -ErrorAction Stop).Hash -ne 'b74a3a3c72715b276f056ca893b9adb9225508ab65e0034a404ca118690c74c3') {
+    throw 'Falsche Datei oder Prüfsumme'
+}
+& $python -m esptool --chip esp32s2 --port COM8 --before no-reset write-flash 0x10000 $f
+```
