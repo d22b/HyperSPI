@@ -2,7 +2,7 @@
 *
 *  MIT License
 *
-*  Copyright (c) 2024 awawa-dev
+*  Copyright (c) 2021-2026 awawa-dev
 *
 *  https://github.com/awawa-dev/HyperSPI
 *
@@ -332,7 +332,11 @@ void setup()
 		slave.setQueueSize(1);
 
 		#if defined(CONFIG_IDF_TARGET_ESP32S2)
-			// sck: 7, miso: 34 (no important), MOSI: 11, spi select: 12
+			// d22b S2 Mini SPI pinout for all S2 build targets.
+			// SCK, unused MISO, MOSI, CS. GPIO 7 drives the reversed LED segment.
+			#if defined(SECOND_SEGMENT_START_INDEX) && defined(COLD_WHITE)
+			static_assert(DATA_PIN == 16 && SECOND_SEGMENT_DATA_PIN == 7 && SECOND_SEGMENT_START_INDEX == 87, "Check d22b wiring");
+			#endif
 			slave.begin(VSPI, 10, 34, 13, 8);
 		#else
 			slave.begin(VSPI);
